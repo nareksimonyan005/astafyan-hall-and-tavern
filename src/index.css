@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+@theme {
+  /* Royal Champagne Luxury & Cinematic Dark Elegance Palette */
+  --color-pearl: #F8F5EF;
+  --color-marble: #F2EDE5;
+  --color-soft-beige: #E8DED0;
+  --color-espresso: #211711;
+  --color-chocolate: #2C2019;
+  --color-champagne: #C9A66B;
+  --color-champagne-light: #E4CFA7;
+  --color-champagne-ink: #7C5E32;
+  --color-charcoal: #191715;
+  --color-ink: #29221D;
+  --color-pure-white: #FFFFFF;
+
+  /* Legacy aliases mapped cleanly */
+  --color-ivory: #F8F5EF;
+  --color-gold: #C9A66B;
+  --color-bronze: #7C5E32;
+
+  /* Editorial Typography Families */
+  --font-display: "Cormorant Garamond", "Noto Serif Armenian", Georgia, serif;
+  --font-serif-hy: "Noto Serif Armenian", "Cormorant Garamond", Georgia, serif;
+  --font-sans-hy: "Noto Sans Armenian", "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Architectural Radius Scale */
+  --radius-editorial: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    overflow-x: clip;
+    background-color: #211711;
+    color: #29221D;
+    font-family: var(--font-sans-hy);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 0;
+    }
+  }
+
+  html[lang="en"],
+  html[lang="ru"] {
+    font-family: "Noto Sans", "Noto Sans Armenian", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+    min-height: 100svh;
+    background-color: #F8F5EF;
+    color: #29221D;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C9A66B;
+    outline-offset: 3px;
+  }
+
+  .on-light :focus-visible {
+    outline-color: #7C5E32;
+  }
+}
+
+/* ==========================================================================
+   Luxury Background Surface System (subtle 3–6% organic textures, zero pure black)
+   ========================================================================== */
+
+.surface-pearl-marble {
+  background-color: #F8F5EF;
+  background-image:
+    radial-gradient(ellipse 75% 58% at 14% 18%, rgba(201, 166, 107, 0.055) 0%, transparent 65%),
+    radial-gradient(ellipse 68% 52% at 88% 82%, rgba(41, 34, 29, 0.032) 0%, transparent 68%),
+    linear-gradient(127deg, transparent 28%, rgba(201, 166, 107, 0.028) 38%, transparent 45%, rgba(41, 34, 29, 0.02) 62%, transparent 68%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.035' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.47 0 0 0 0 0.36 0 0 0 0.042 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 520px 520px;
+}
+
+.surface-warm-marble {
+  background-color: #F2EDE5;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 82% 16%, rgba(201, 166, 107, 0.065) 0%, transparent 64%),
+    radial-gradient(ellipse 70% 55% at 12% 86%, rgba(41, 34, 29, 0.038) 0%, transparent 66%),
+    linear-gradient(114deg, transparent 20%, rgba(255, 255, 255, 0.28) 36%, transparent 44%, rgba(201, 166, 107, 0.032) 60%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.042' numOctaves='4' seed='23'/%3E%3CfeColorMatrix values='0 0 0 0 0.52 0 0 0 0 0.43 0 0 0 0 0.33 0 0 0 0.048 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 560px 560px;
+}
+
+.surface-soft-beige {
+  background-color: #E8DED0;
+  background-image:
+    radial-gradient(ellipse 78% 60% at 18% 22%, rgba(248, 245, 239, 0.32) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 54% at 86% 78%, rgba(41, 34, 29, 0.042) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 0.036 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 280px 280px;
+}
+
+.surface-espresso {
+  background-color: #211711;
+  background-image:
+    radial-gradient(ellipse 76% 52% at 50% 0%, rgba(201, 166, 107, 0.075) 0%, transparent 64%),
+    radial-gradient(ellipse 64% 48% at 88% 88%, rgba(44, 32, 25, 0.85) 0%, transparent 70%),
+    linear-gradient(180deg, #251A13 0%, #211711 55%, #1B130E 100%);
+}
+
+.surface-chocolate {
+  background-color: #2C2019;
+  background-image:
+    radial-gradient(ellipse 70% 48% at 16% 8%, rgba(201, 166, 107, 0.068) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 52% at 86% 92%, rgba(25, 23, 21, 0.45) 0%, transparent 72%),
+    linear-gradient(180deg, #2A1E17 0%, #2C2019 48%, #251A14 100%);
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-hy {
+  font-family: var(--font-serif-hy);
+}
+
+/* Refined Cormorant Garamond proportions for English and Russian headings */
+html[lang="en"] .font-serif-hy,
+html[lang="ru"] .font-serif-hy {
+  font-family: "Cormorant Garamond", "Noto Serif Armenian", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+html[lang="en"] .font-serif-hy {
+  line-height: 1.12;
+}
+
+html[lang="ru"] .font-serif-hy {
+  line-height: 1.16;
+}
+
+.font-sans-hy {
+  font-family: var(--font-sans-hy);
+}
+
+html[lang="en"] .font-sans-hy,
+html[lang="ru"] .font-sans-hy {
+  font-family: "Noto Sans", "Noto Sans Armenian", system-ui, -apple-system, sans-serif;
+}
+
+/* Hero photography framing (keeps central chandelier clearly visible on all viewports) */
+.hero-photo-hall {
+  object-position: 54% 12%;
+}
+
+.hero-photo-florals {
+  object-position: 50% 15%;
+}
+
+@media (min-width: 768px) {
+  .hero-photo-hall {
+    object-position: 51% 40%;
+  }
+
+  .hero-photo-florals {
+    object-position: 50% 42%;
+  }
+}
+
+/* Subtle slow cinematic zoom on active hero photograph (14s, 1.00 -> 1.035) */
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.035);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 14s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
+}
+
+/* Localized dark espresso hero scrims — luminous chandelier stays unobstructed */
+.hero-scrim-hall {
+  background: linear-gradient(
+    0deg,
+    rgba(25, 18, 13, 0.92) 0%,
+    rgba(33, 23, 17, 0.72) 28%,
+    rgba(33, 23, 17, 0.28) 50%,
+    rgba(33, 23, 17, 0) 68%
+  );
+}
+
+.hero-scrim-florals {
+  background: linear-gradient(
+    0deg,
+    rgba(25, 18, 13, 0.94) 0%,
+    rgba(33, 23, 17, 0.76) 30%,
+    rgba(33, 23, 17, 0.32) 52%,
+    rgba(33, 23, 17, 0) 70%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-scrim-hall {
+    background:
+      radial-gradient(
+        ellipse 72% 68% at 14% 94%,
+        rgba(25, 18, 13, 0.86) 0%,
+        rgba(33, 23, 17, 0.48) 46%,
+        rgba(33, 23, 17, 0) 76%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(25, 18, 13, 0.62) 0%,
+        rgba(33, 23, 17, 0.16) 28%,
+        rgba(33, 23, 17, 0) 48%
+      );
+  }
+
+  .hero-scrim-florals {
+    background:
+      radial-gradient(
+        ellipse 76% 74% at 14% 94%,
+        rgba(25, 18, 13, 0.9) 0%,
+        rgba(33, 23, 17, 0.56) 46%,
+        rgba(33, 23, 17, 0) 78%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(25, 18, 13, 0.68) 0%,
+        rgba(33, 23, 17, 0.2) 32%,
+        rgba(33, 23, 17, 0) 54%
+      );
+  }
+}
+
+/* Refined animated champagne navigation & editorial underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #C9A66B;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.9;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.editorial-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: #C9A66B;
+  opacity: 0.65;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-underline:hover::after,
+.editorial-underline:focus-visible::after {
+  opacity: 1;
+  transform: translateY(1px);
+}
+
+/* Fine champagne decorative line animation */
+.champagne-rule {
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.champagne-rule.is-visible {
+  transform: scaleX(1);
+}
+
+.champagne-rule-center {
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.champagne-rule-center.is-visible {
+  transform: scaleX(1);
+}
+
+/* Gentle cinematic hero entrance animations (450–700ms) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-entrance {
+  animation: heroRise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-entrance-delay-1 {
+  animation: heroRise 660ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+.hero-entrance-delay-2 {
+  animation: heroRise 660ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both;
+}
+
+.hero-entrance-delay-3 {
+  animation: heroRise 680ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+}
+
+/* Gentle scroll settle — never hides sections at opacity 0 */
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dialog fade/settle */
+@keyframes dialogBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-backdrop {
+  animation: dialogBackdropIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dialog-panel {
+  animation: dialogPanelIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-ken-burns,
+  .hero-entrance,
+  .hero-entrance-delay-1,
+  .hero-entrance-delay-2,
+  .hero-entrance-delay-3,
+  .dialog-backdrop,
+  .dialog-panel {
+    animation: none !important;
+  }
+
+  .hero-ken-burns {
+    transform: none !important;
+  }
+
+  .reveal-item,
+  .champagne-rule,
+  .champagne-rule-center {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .editorial-link::after,
+  .editorial-underline::after {
+    transition: none !important;
+  }
+}
