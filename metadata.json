@@ -1,0 +1,6 @@
+{
+  "name": "Astafyan Hall & Tavern",
+  "description": "Հանդիսությունների սրահներ և բացօթյա ու փակ տաղավարներ Ջրվեժում — նախնական ցուցադրական տարբերակ։",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
